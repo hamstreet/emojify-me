@@ -3,15 +3,15 @@ import "./App.css";
 import emojify from "./utils/emojify";
 
 function App() {
-	let emojifyInput: string;
-	let emojifyOutput = useState('');
+	const [input, setInput] = useState("");
+	const [output, setOutput] = useState("");
 
 	function onEmojify(){
-		emojifyOutput = emojify(emojifyInput);
+		setOutput(emojify(input));
 	}
 
-	function onChangeInput(e: ChangeEvent){
-		emojifyInput = e.currentTarget.value;
+	function onChangeInput(e: ChangeEvent<HTMLTextAreaElement>){
+		setInput(e.currentTarget.value);
 	}
 
 	return (
@@ -20,8 +20,12 @@ function App() {
 				<h1>🎺 EMOJIFY</h1>
 			</header>
 			<section>
-				<textarea onChange={onChangeInput}></textarea>
-				<textarea readOnly={true} value={emojifyOutput}></textarea>
+				<textarea
+					value={input}
+					onChange={onChangeInput}
+					placeholder="Type here, then Emojify!"
+				/>
+				<textarea value={output} />
 				<button onClick={onEmojify}>Emojify!</button>
 			</section>
 		</>
