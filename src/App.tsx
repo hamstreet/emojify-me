@@ -1,13 +1,13 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, useActionState, startTransition, type ChangeEvent } from "react";
 import "./App.css";
 import emojify from "./utils/emojify";
 
 function App() {
 	const [input, setInput] = useState("");
-	const [output, setOutput] = useState("");
+	const [output, action] = useActionState(emojifyAction, input);
 
-	function onEmojify(){
-		setOutput(emojify(input));
+	function emojifyAction(prevInput: string, input: string) {
+		return emojify(input);
 	}
 
 	function onChangeInput(e: ChangeEvent<HTMLTextAreaElement>){
@@ -25,8 +25,8 @@ function App() {
 					onChange={onChangeInput}
 					placeholder="Type here, then Emojify!"
 				/>
-				<textarea value={output} />
-				<button onClick={onEmojify}>Emojify!</button>
+				<textarea value={output} disabled={true} />
+				<button onClick={() => startTransition(() => action(input))}>Emojify!</button>
 			</section>
 		</>
 	);
