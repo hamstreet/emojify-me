@@ -22,10 +22,24 @@
 }
 
 body {
-	margin: 0;
-	padding: 2rem;
-	min-width: 320px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	margin: 0;
+	padding: 2rem;
+	min-width: 320px;
+}
+
+header{
+	text-align: center;
+}
+
+section {
+	justify-content: center;
+	text-align: center;
+}
+
+textarea {
+	min-width: 300px;
+	min-height: 75px;
 }

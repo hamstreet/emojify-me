@@ -23,10 +23,12 @@ function App() {
 				<textarea
 					value={input}
 					onChange={onChangeInput}
-					placeholder="Type here, then Emojify!"
+					placeholder="Type something here"
 				/>
+				<div>▼</div>
+				<button  onClick={() => startTransition(() => action(input))}>Emojify!</button>
+				<div>▼</div>
 				<textarea value={output} disabled={true} />
-				<button onClick={() => startTransition(() => action(input))}>Emojify!</button>
 			</section>
 		</>
 	);
