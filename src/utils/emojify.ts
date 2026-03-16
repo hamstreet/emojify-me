@@ -6,26 +6,29 @@ interface EmojiDictionary {
 
 const emojiDictionary = (emojiDictionaryRaw as EmojiDictionary)
 
+// sort the keys (emoji names) by the number of tokens (words) they contain,
+// keys with more tokens coming before keys with fewer, this replaces the
+// "biggest matches" first
+const emojiNames = Object.keys(emojiDictionary).sort((a, b) => {
+	return b.split(' ').length - a.split(' ').length;
+});
+
+// map the sorted emoji names to an array of object literals containing
+// the emoji name and its associated regular expression (case insensitive `i`,
+// word boundaries `\b` as found here https://stackoverflow.com/a/46942510)
+const emojiMetadata = emojiNames.map((emojiName) => ({
+	name: emojiName,
+	emoji: emojiDictionary[emojiName],
+	regEx: new RegExp(`\\b${emojiName}\\b`, "i")
+}));
+
 const emojify = (text: string): string => {
-
-	// sort the keys (emoji names) by the number of tokens (words) they contain,
-	// keys with more tokens coming before keys with fewer, this replaces the
-	// "biggest match" first
-	const emojiNames = Object.keys(emojiDictionary).sort((a, b) => {
-		return b.split(' ').length - a.split(' ').length;
-	});
-
-	// iterate over the sorted emoji names, replacing any occurrences of them
-	// with their associated emoji
-	for (let index = 0; index < emojiNames.length; index++) {
-		const emojiName = emojiNames[index];
-		const emoji = emojiDictionary[emojiName];
-
-		// create a RegExp for case insensitive (i), word boundaries (\b) replace
-		// (lifted from https://stackoverflow.com/a/46942510)
-		// ISSUE: non-performant with large emoji dictionary
-		const regEx = new RegExp(`\\b${emojiName}\\b`, "i");
-		text = text.replace(regEx,emoji)
+	// iterate over the sorted emoji names, applying each name's RegExp to the provided
+	// input and replacing any matches with the emoji itself
+	// NOTE: could use `Array.prototype.reduce()`, but it's less readable for little to no gain
+	for (let index = 0; index < emojiMetadata.length; index++) {
+		const emojiData = emojiMetadata[index];
+		text = text.replace(emojiData.regEx,emojiData.emoji)
 	}
 
 	return text;
